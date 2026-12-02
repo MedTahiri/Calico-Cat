@@ -5,6 +5,10 @@ window title bars, naps on the taskbar (the bottom of the screen / top of your
 dock), yawns and stretches, plays, chases your mouse cursor and reacts when you
 click, pet or pick it up.
 
+![Calico Cat on the desktop](docs/demo.gif)
+
+Full demo video: [docs/demo.mp4](docs/demo.mp4)
+
 It is a GNOME Shell extension. On Wayland, ordinary apps can't stay above other
 windows, place themselves anywhere on screen or see the cursor everywhere; the
 shell can. The cat is drawn above all windows with no window, no taskbar entry

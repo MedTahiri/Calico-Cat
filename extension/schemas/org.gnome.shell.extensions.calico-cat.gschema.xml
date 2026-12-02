@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.calico-cat" path="/org/gnome/shell/extensions/calico-cat/">
+    <key name="size" type="i">
+      <range min="40" max="220"/>
+      <default>84</default>
+      <summary>Height of the sitting cat in pixels</summary>
+    </key>
+    <key name="skin" type="s">
+      <default>'calico'</default>
+      <summary>Sprite set (calico or calico_kitten)</summary>
+    </key>
+    <key name="chase-cursor" type="b">
+      <default>true</default>
+      <summary>Chase the mouse cursor when it moves quickly nearby</summary>
+    </key>
+    <key name="walk-on-windows" type="b">
+      <default>true</default>
+      <summary>Jump onto and walk along the top edges of windows</summary>
+    </key>
+    <key name="activity" type="d">
+      <range min="0.3" max="2.5"/>
+      <default>1.0</default>
+      <summary>How energetic the cat is</summary>
+    </key>
+    <key name="show-bubbles" type="b">
+      <default>true</default>
+      <summary>Show hearts, meows and Zzz bubbles</summary>
+    </key>
+  </schema>
+</schemalist>

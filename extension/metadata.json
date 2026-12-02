@@ -1,0 +1,8 @@
+{
+  "uuid": "calico-cat@desktop-pet",
+  "name": "Calico Cat",
+  "description": "A little calico cat that lives on your desktop: it walks, runs, jumps onto windows, naps on the taskbar, stretches, plays, chases your cursor and reacts when you click, pet or pick it up.",
+  "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "settings-schema": "org.gnome.shell.extensions.calico-cat",
+  "version": 1
+}

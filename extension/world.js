@@ -51,6 +51,35 @@ export class World {
         };
     }
 
+    // Side-by-side monitors the cat can hop over to from monitor `mon`:
+    // [{side: -1|1, edge: x of the shared edge, to: floor of the other one}]
+    crossings(mon) {
+        const mons = Main.layoutManager.monitors;
+        const m = mons[mon];
+        if (!m)
+            return [];
+        const out = [];
+        for (let i = 0; i < mons.length; i++) {
+            if (i === mon)
+                continue;
+            const n = mons[i];
+            const vOverlap = Math.min(m.y + m.height, n.y + n.height) - Math.max(m.y, n.y);
+            if (vOverlap < 200)
+                continue;
+            if (Math.abs(n.x + n.width - m.x) <= 4)
+                out.push({side: -1, edge: m.x, to: this.floor(i)});
+            else if (Math.abs(m.x + m.width - n.x) <= 4)
+                out.push({side: 1, edge: m.x + m.width, to: this.floor(i)});
+        }
+        return out;
+    }
+
+    // true when (x, y) is on some screen (not in a gap between monitors)
+    onScreen(x, y) {
+        return Main.layoutManager.monitors.some(m =>
+            x >= m.x && x < m.x + m.width && y >= m.y && y <= m.y + m.height + 2);
+    }
+
     floorAt(x, y) {
         return this.floor(this.monitorIndexAt(x, y));
     }

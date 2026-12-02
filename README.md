@@ -40,7 +40,9 @@ Remove it with `./uninstall.sh`.
 On its own it wanders around and sits and looks about. It does zoomies,
 stretches and plays, and jumps between the floor and window tops (riding along
 if you move the window). When it gets sleepy it usually heads down to the
-taskbar, yawns, curls up and sleeps for a few minutes. It gets sleepier at
+taskbar, yawns, curls up and sleeps for a few minutes. With several monitors
+side by side, it jumps across to visit the other screens, follows the cursor
+there, and you can also carry it over by dragging. It gets sleepier at
 night.
 
 ## Settings

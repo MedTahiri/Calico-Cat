@@ -474,6 +474,11 @@ export class Cat {
             [4 * a, () => this._act('play2', () => this._sit(rand(1, 3)))],
             [3, () => this._act('content', () => this._sit(rand(1, 3)))],
         ];
+        if (this.ground?.kind === 'floor') {
+            const cross = this._world.crossings(this.ground.mon);
+            if (cross.length)
+                options.push([7 * a, () => this._crossTo(cross[Math.floor(Math.random() * cross.length)])]);
+        }
         const targets = this._world.jumpTargets(this.ground, this.x, this.y, this.sitH, this.catW);
         if (targets.length) {
             const up = targets.filter(t => t.p.y < this.y);
@@ -565,6 +570,25 @@ export class Cat {
         }
     }
 
+    // walk up to the shared edge, then leap over onto the other monitor
+    _crossTo(cross, {run = false, then = null} = {}) {
+        const k = this.k;
+        const startX = cross.edge - cross.side * this.catW * 0.9;
+        const go = () => {
+            const f = cross.to;
+            const tx = clamp(cross.edge + cross.side * rand(110, 220) * k,
+                f.x0 + this.catW * 0.6, f.x1 - this.catW * 0.6);
+            this._jump(tx, f.y, f.id, {
+                apexY: Math.min(this.y, f.y) - this.sitH * 1.3,
+                onLand: then ?? (() => this._act('look', () => this._sit(rand(1, 3)))),
+            });
+        };
+        if (Math.abs(this.x - startX) < 30)
+            go();
+        else
+            this._moveTo(startX, {run, onArrive: go});
+    }
+
     _doPlay() {
         this._act('play', () => this._sit(rand(1, 3)));
     }
@@ -573,6 +597,14 @@ export class Cat {
         const p = this._ptr[this._ptr.length - 1];
         if (!p)
             return;
+        const pm = this._world.monitorIndexAt(p.x, p.y);
+        if (this.ground?.kind === 'floor' && pm !== this.ground.mon) {
+            const cross = this._world.crossings(this.ground.mon).find(c => c.to.mon === pm);
+            if (cross) {
+                this._crossTo(cross, {run: true, then: () => this._comeToPointer()});
+                return;
+            }
+        }
         const tx = this._clampToGround(p.x);
         this._moveTo(tx, {
             run: Math.abs(tx - this.x) > 250,
@@ -630,15 +662,20 @@ export class Cat {
         this.x += this.vx * dt;
         this.y += this.vy * dt;
 
-        const m = this._world.monitor(this._world.monitorIndexAt(this.x, y0));
-        const pad = this.catW * 0.4;
-        if (this.x < m.x + pad || this.x > m.x + m.width - pad) {
-            this.x = clamp(this.x, m.x + pad, m.x + m.width - pad);
-            this.vx = -this.vx * 0.3;
-        }
-        if (this.y < m.y + this.sitH) {
-            this.y = m.y + this.sitH;
-            this.vy = Math.max(this.vy, 0);
+        // thrown/dropped: bounce off the outer screen edges and the gaps
+        // between monitors; aimed jumps follow their planned arc (they may
+        // cross from one monitor to another)
+        if (st.style === 'fall') {
+            const x0 = this.x - this.vx * dt;
+            if (!this._world.onScreen(this.x, Math.min(this.y, y0))) {
+                this.x = x0;
+                this.vx = -this.vx * 0.3;
+            }
+            const m = this._world.monitor(this._world.monitorIndexAt(this.x, y0));
+            if (this.y < m.y + this.sitH) {
+                this.y = m.y + this.sitH;
+                this.vy = Math.max(this.vy, 0);
+            }
         }
         if (this.vx)
             this._face(this.vx);
@@ -823,6 +860,28 @@ export class Cat {
                     return;
                 }
             }
+        }
+
+        // cursor is on another monitor: follow it over there
+        const pm = this._world.monitorIndexAt(p.x, p.y);
+        if (this.ground?.kind === 'floor' && pm !== this.ground.mon) {
+            const cross = this._world.crossings(this.ground.mon).find(c => c.to.mon === pm);
+            if (cross) {
+                const startX = cross.edge - cross.side * this.catW * 0.9;
+                if (Math.abs(this.x - startX) < 30)
+                    this._crossTo(cross, {then: () => this._resumeChase(st)});
+                else
+                    this._stepToward(startX, dt, true);
+                return;
+            }
+        } else if (this.ground?.kind === 'window' && pm !== this._world.monitorIndexAt(this.x, this.y - 1) &&
+                   st.hop <= 0) {
+            st.hop = 1.5;
+            const f = this._world.floorAt(this.x, this.y);
+            const tx = dropX(this.ground, this.x, p.x < this.x ? this.x - 200 : this.x + 200,
+                this.catW, f.x0 + this.catW, f.x1 - this.catW);
+            this._jump(tx, f.y, f.id, {onLand: () => this._resumeChase(st)});
+            return;
         }
 
         const tx = this._clampToGround(p.x);

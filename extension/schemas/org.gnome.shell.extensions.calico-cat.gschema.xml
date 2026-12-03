@@ -27,5 +27,26 @@
       <default>true</default>
       <summary>Show hearts, meows and Zzz bubbles</summary>
     </key>
+    <key name="name" type="s">
+      <default>''</default>
+      <summary>The cat's name, shown in its speech bubbles and menu</summary>
+    </key>
+    <key name="sleep-when-idle" type="b">
+      <default>true</default>
+      <summary>Curl up and sleep when you step away from the computer</summary>
+    </key>
+    <key name="idle-minutes" type="i">
+      <range min="1" max="60"/>
+      <default>3</default>
+      <summary>Minutes without keyboard/mouse input before the cat naps</summary>
+    </key>
+    <key name="notice-notifications" type="b">
+      <default>true</default>
+      <summary>React when a notification banner pops up</summary>
+    </key>
+    <key name="mood" type="s">
+      <default>''</default>
+      <summary>Internal: hunger and affection, saved between sessions</summary>
+    </key>
   </schema>
 </schemalist>

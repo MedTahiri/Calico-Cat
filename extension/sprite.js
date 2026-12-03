@@ -21,7 +21,11 @@ export class Sprite {
         this.actor = new St.Widget({width: this.size, height: this.size, reactive: false});
         this.swing = new St.Widget({width: this.size, height: this.size, pivot_point: new Graphene.Point({x: 0.5, y: 0.25})});
         this.flip = new St.Widget({width: this.size, height: this.size, pivot_point: new Graphene.Point({x: 0.5, y: 0.5})});
-        this.frames = new St.Widget({width: this.size, height: this.size});
+        // pivot near the front paws: rotating lifts/lowers the rear end
+        this.frames = new St.Widget({
+            width: this.size, height: this.size,
+            pivot_point: new Graphene.Point({x: 0.62, y: meta.baseline}),
+        });
         this.hit = new St.Widget({reactive: true, track_hover: true});
         this.actor.add_child(this.swing);
         this.swing.add_child(this.flip);

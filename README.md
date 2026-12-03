@@ -35,7 +35,11 @@ Remove it with `./uninstall.sh`.
 | Rub the pointer back and forth over it   | gets petted: hearts, purrs, gets cosy and sleepy                   |
 | Drag it                                  | dangles from your pointer; let go to drop it or gently throw it    |
 | Wiggle the cursor quickly near it        | starts hunting the cursor: stalks it, runs to it, pounces at it    |
-| Right-click it                           | menu: Pet, Play, Sleep/Wake, Come here, Chase toggle, Settings     |
+| Right-click it                           | menu with its name and mood, Pet, Play, Feed, Yarn ball, Sleep/Wake, Come here, Laser pointer, Chase toggle, Settings |
+| Feed it                                  | a bowl appears; it trots over, munches (nom, crunch) and gets sleepy |
+| Yarn ball                                | it chases and bats the ball around; you can drag and throw the ball too (right-click the ball to put it away) |
+| Laser pointer                            | your cursor gets a red dot; the cat stalks it, wiggles its rear and pounces |
+| Step away from the computer              | it curls up for a nap, then yawns, stretches and comes to say hello when you're back |
 
 On its own it wanders around and sits and looks about. It does zoomies,
 stretches and plays, and jumps between the floor and window tops (riding along
@@ -45,6 +49,16 @@ side by side, it jumps across to visit the other screens, follows the cursor
 there, and you can also carry it over by dragging. It gets sleepier at
 night.
 
+It also notices what's going on around it. When a notification pops up it
+looks up and paws at it. Now and then it walks off the edge of the screen and
+peeks back in head-first. Sometimes it climbs onto the window you are working
+in, as if curious about what you're doing.
+
+It has a slow mood that is kept between sessions. Over a few hours it gets
+hungry and comes asking for food. If you ignore it, it gets lonely: clingy, or
+a bit grumpy. If you pet and play with it a lot, it purrs more and follows you
+around.
+
 ## Settings
 
 `gnome-extensions prefs calico-cat@desktop-pet` (or *Settings…* in the cat's
@@ -52,7 +66,9 @@ menu):
 
 * Sprite set: **Calico** (from `Calico Cat Desktop Pet Sprite Sheet.png`) or
   **Calico kitten** (from the second sheet, with a belly-roll and a pounce)
-* Size, Energy, Chase the cursor, Walk on windows, Bubbles
+* Name: shown in its speech bubbles and menu
+* Size, Energy, Chase the cursor, Walk on windows, Bubbles, Notice notifications
+* Nap while you are away, and after how many minutes
 
 ## How it's built
 
@@ -66,6 +82,8 @@ menu):
   boxes). Re-run it after editing the sheets.
 * `extension/skins.js`: animation clips (frame order, speed, crossfade)
   for each sprite set.
+* `extension/toys.js`: the yarn ball (with bounce and roll physics), the laser
+  dot and the food bowl, drawn with cairo.
 * `extension/sprite.js`: draws the frames, with cross-fades between frames and
   between clips so transitions look smooth.
 * `extension/world.js`: floors (the work area bottom of each monitor) and the
